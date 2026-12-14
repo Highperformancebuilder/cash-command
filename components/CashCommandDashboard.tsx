@@ -20,92 +20,76 @@ export default function CashCommandDashboard() {
     }).format(amount);
 
   return (
-    <div className="min-h-screen bg-black text-white">
-      <div className="max-w-5xl mx-auto px-6 py-8">
-        {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-2xl font-semibold tracking-tight">Cash Command</h1>
-          <p className="text-sm text-gray-400 mt-1">Week of 15 December</p>
+    <div style={{ backgroundColor: '#000000', color: '#ffffff', minHeight: '100vh', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
+      <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '40px 32px' }}>
+        
+        <div style={{ marginBottom: '32px' }}>
+          <h1 style={{ fontSize: '28px', fontWeight: 600, margin: 0 }}>Cash Command</h1>
+          <p style={{ color: '#9ca3af', margin: '6px 0 0 0', fontSize: '15px' }}>Week of 15 December</p>
         </div>
 
-        {/* Opening / Closing - Dominant */}
-        <div className="bg-[#111111] border border-[#CCF492]/20 rounded-2xl p-8 mb-6">
-          <div className="grid grid-cols-2 gap-8">
+        {/* Opening / Closing */}
+        <div style={{ backgroundColor: '#111111', border: '1px solid rgba(204, 244, 146, 0.25)', borderRadius: '20px', padding: '40px', marginBottom: '28px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
             <div>
-              <p className="text-sm text-gray-400 mb-1">Opening Balance</p>
-              <p className="text-5xl font-semibold text-[#CCF492]">{formatCurrency(openingBalance)}</p>
+              <p style={{ color: '#9ca3af', fontSize: '14px', margin: '0 0 8px 0' }}>Opening Balance</p>
+              <p style={{ fontSize: '52px', fontWeight: 600, color: '#CCF492', margin: 0 }}>{formatCurrency(openingBalance)}</p>
             </div>
-            <div className="text-right">
-              <p className="text-sm text-gray-400 mb-1">Closing Balance</p>
-              <p className="text-5xl font-semibold">{formatCurrency(closingBalance)}</p>
+            <div style={{ textAlign: 'right' }}>
+              <p style={{ color: '#9ca3af', fontSize: '14px', margin: '0 0 8px 0' }}>Closing Balance</p>
+              <p style={{ fontSize: '52px', fontWeight: 600, margin: 0 }}>{formatCurrency(closingBalance)}</p>
             </div>
           </div>
-          <div className="mt-6 text-center">
-            <span className="text-[#CCF492] text-lg font-medium">
-              +{formatCurrency(closingBalance - openingBalance)} this week
-            </span>
+          <div style={{ textAlign: 'center', marginTop: '28px', color: '#CCF492', fontSize: '18px', fontWeight: 500 }}>
+            +{formatCurrency(closingBalance - openingBalance)} this week
           </div>
         </div>
 
-        {/* Week Navigation */}
-        <div className="flex items-center justify-between mb-8">
-          <button
-            onClick={() => setWeekOffset(w => w - 1)}
-            className="text-[#CCF492] text-3xl hover:opacity-80"
-          >
-            ←
-          </button>
-          <div className="text-center">
-            <p className="text-lg font-medium">Week of 15 Dec</p>
-            <div className="flex gap-2 mt-2 justify-center">
+        {/* Week Nav */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '36px' }}>
+          <button onClick={() => setWeekOffset(w => w - 1)} style={{ background: 'none', border: 'none', color: '#CCF492', fontSize: '36px', cursor: 'pointer' }}>←</button>
+          <div style={{ textAlign: 'center' }}>
+            <p style={{ fontSize: '18px', fontWeight: 500, margin: '0 0 10px 0' }}>Week of 15 Dec</p>
+            <div style={{ display: 'flex', gap: '8px', justifyContent: 'center' }}>
               {[4, 8, 12].map(w => (
-                <button
-                  key={w}
-                  onClick={() => setWeekOffset(o => o + w)}
-                  className="text-xs px-3 py-1 rounded-full border border-[#CCF492]/40 text-[#CCF492] hover:bg-[#CCF492]/10"
-                >
+                <button key={w} onClick={() => setWeekOffset(o => o + w)} style={{ background: '#111111', color: '#CCF492', border: '1px solid rgba(204,244,146,0.4)', borderRadius: '999px', padding: '6px 14px', fontSize: '13px', cursor: 'pointer' }}>
                   +{w}w
                 </button>
               ))}
             </div>
           </div>
-          <button
-            onClick={() => setWeekOffset(w => w + 1)}
-            className="text-[#CCF492] text-3xl hover:opacity-80"
-          >
-            →
-          </button>
+          <button onClick={() => setWeekOffset(w => w + 1)} style={{ background: 'none', border: 'none', color: '#CCF492', fontSize: '36px', cursor: 'pointer' }}>→</button>
         </div>
 
-        {/* This Week + Pipeline side by side on larger screens */}
-        <div className="grid md:grid-cols-2 gap-6">
-          <div className="bg-[#111111] rounded-2xl p-6 border border-white/5">
-            <h2 className="text-lg font-medium text-[#CCF492] mb-5">This Week</h2>
-            <div className="space-y-4">
-              <div className="flex justify-between items-center">
-                <span className="text-gray-300">Expected Money In</span>
-                <span className="text-xl font-medium text-[#CCF492]">{formatCurrency(moneyIn)}</span>
+        {/* Bottom cards */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
+          <div style={{ backgroundColor: '#111111', borderRadius: '20px', padding: '32px' }}>
+            <h2 style={{ color: '#CCF492', fontSize: '18px', fontWeight: 600, margin: '0 0 24px 0' }}>This Week</h2>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span style={{ color: '#d1d5db' }}>Expected Money In</span>
+                <span style={{ fontSize: '22px', fontWeight: 600, color: '#CCF492' }}>{formatCurrency(moneyIn)}</span>
               </div>
-              <div className="flex justify-between items-center">
-                <span className="text-gray-300">Project Costs Out</span>
-                <span className="text-xl font-medium">{formatCurrency(projectCostsOut)}</span>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span style={{ color: '#d1d5db' }}>Project Costs Out</span>
+                <span style={{ fontSize: '22px', fontWeight: 600 }}>{formatCurrency(projectCostsOut)}</span>
               </div>
-              <div className="flex justify-between items-center">
-                <span className="text-gray-300">Operating Expenses Out</span>
-                <span className="text-xl font-medium">{formatCurrency(operatingOut)}</span>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span style={{ color: '#d1d5db' }}>Operating Expenses Out</span>
+                <span style={{ fontSize: '22px', fontWeight: 600 }}>{formatCurrency(operatingOut)}</span>
               </div>
             </div>
           </div>
 
-          <div className="bg-[#111111] rounded-2xl p-6 border border-[#CCF492]/30">
-            <div className="flex justify-between items-start">
+          <div style={{ backgroundColor: '#111111', borderRadius: '20px', padding: '32px', border: '1px solid rgba(204,244,146,0.3)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
               <div>
-                <p className="text-sm text-gray-400">Pipeline Health</p>
-                <p className="text-3xl font-semibold text-[#CCF492] mt-1">Healthy</p>
+                <p style={{ color: '#9ca3af', fontSize: '14px', margin: 0 }}>Pipeline Health</p>
+                <p style={{ fontSize: '32px', fontWeight: 600, color: '#CCF492', margin: '8px 0 0 0' }}>Healthy</p>
               </div>
-              <div className="text-right">
-                <p className="text-3xl font-semibold">{formatCurrency(pipelineRemaining)}</p>
-                <p className="text-sm text-gray-400">remaining</p>
+              <div style={{ textAlign: 'right' }}>
+                <p style={{ fontSize: '32px', fontWeight: 600, margin: 0 }}>{formatCurrency(pipelineRemaining)}</p>
+                <p style={{ color: '#9ca3af', fontSize: '14px', margin: '4px 0 0 0' }}>remaining</p>
               </div>
             </div>
           </div>
